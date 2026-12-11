@@ -79,12 +79,13 @@
 ## 五、部署与技术实现
 
 - **纯静态**：`index.html` + `styles.css` + `app.js` + `data/palette221.js`，无后端、无构建步骤、无数据库。
-- **仓库目录**：Demo 相关文件统一收在 `docs/` 文件夹内，与 `实验报告/`、`实验代码/` 并列成组，不再散落在仓库根目录。
-- **托管**：GitHub Pages，来源 `main / docs`，当前构建状态 `built`。Pages 从 `docs/` 发布，因此在线地址仍是 `https://jiangguqi.github.io/perler-bead-pattern-converter/`，无需加子路径；`docs/` 下放有 `.nojekyll`，保证按纯静态方式原样发布。
+- **仓库目录**：Demo 相关文件统一收在 **`demo/`** 文件夹内，与 `实验报告/`、`实验代码/` 并列成组，不再散落在仓库根目录。
+- **托管**：GitHub Pages 采用 **GitHub Actions 工作流部署**（`.github/workflows/pages.yml`），工作流把 `demo/` 整个文件夹作为站点根上传并发布，因此在线地址仍是 `https://jiangguqi.github.io/perler-bead-pattern-converter/`，无需加子路径。
+- **为什么不用分支部署**：Pages 的「从分支部署」模式来源路径只支持 `/`（根目录）或 `/docs`，文件夹名无法自定义；改用工作流部署后可指定任意文件夹名，同时保持在线地址不变。文件夹内的 `.nojekyll` 保证按纯静态方式原样发布。
 
 | 文件夹 | 内容 |
 | --- | --- |
-| `docs/` | 最终 AI Demo：`index.html`、`styles.css`、`app.js`、`data/palette221.js`，另含本说明文档与二维码 |
+| `demo/` | 最终 AI Demo：`index.html`、`styles.css`、`app.js`、`data/palette221.js`，另含本说明文档与二维码 |
 | `实验报告/` | 四个实验报告 zip |
 | `实验代码/` | `lab1.py` ~ `lab4.py` |
 
@@ -117,7 +118,7 @@
 | 单文件版外部依赖 | 0（无 `@import`、无外部 `src`/`href`） |
 | 单文件版功能 | 上传、生成、AI 自动色号数、色号限制、绘制、导出、打印、示例图、主题全部内联 |
 | 四个实验报告压缩包 | 已更新上传至仓库 `实验报告/`，与 `docs/`、`实验代码/` 并列成组 |
-| 仓库目录结构 | Demo 文件已收进 `docs/`，Pages 来源同步改为 `main / docs`，在线地址不变 |
+| 仓库目录结构 | Demo 文件已收进 `demo/`，改用 Actions 工作流部署，在线地址不变 |
 
 > `data/palette221.json` 在线访问为 404：精简仓库时只保留了网页实际引用的 `.js` 色表，不影响任何功能。
 
